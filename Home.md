@@ -9,6 +9,12 @@ which sends a `Text` based `Command` to a JavaScript `Engine`.
 sendCommand :: Engine -> Command -> IO ()
 ```
 
+There are also ways asynchronously calling ...
+
+```Haskell
+sendProcedure :: Engine -> Procedure a -> (a -> IO a) -> IO ()
+```
+
 
 
 
