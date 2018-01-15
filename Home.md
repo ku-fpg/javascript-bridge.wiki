@@ -8,14 +8,21 @@ which sends a `Text` based `Command` to a JavaScript `Engine`.
 ```Haskell
 sendCommand :: Engine -> Command -> IO ()
 ```
-
-There are also ways asynchronously calling ...
+There are also ways synchronously sending a `Procedure`,
+that is a command that returns a value, and waiting the
+the result.
 
 ```Haskell
-sendProcedure :: Engine -> Procedure a -> (a -> IO a) -> IO ()
+sendProcedure :: Engine -> Procedure a -> IO a
 ```
 
+`Procedure` is an `Applicative` `Functor`, and a `Command` can
+be promoted into a `Procedure`.
 
+Finally, there is a way of Listening for events, etc.
 
+```Haskell
+sendListener :: Engine -> Listener a -> (a -> IO ()) -> IO ()
+```
 
 
