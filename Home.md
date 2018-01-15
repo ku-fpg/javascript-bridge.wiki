@@ -1,6 +1,8 @@
 **JavaScript Bridge** is an easy way of calling JavaScript from Haskell,
 using web-sockets as the underlying transport mechanism.
 
+# High-level overview of API
+
 JavaScript Bridge runs JavaScript *fragments*. The basic
 Haskell method is `sendCommand`, 
 which sends a `Text` based `Command` to a JavaScript `Engine`.
@@ -25,4 +27,26 @@ Finally, there is a way of Listening for events, etc.
 sendListener :: Engine -> Listener a -> (a -> IO ()) -> IO ()
 ```
 
+# Bootstrapping
 
+First, use a `middleware` to setup the (Haskell) server.
+
+```Haskell
+import qualified Network.JavaScript as JS
+
+        ...
+        scotty 3000 $ do
+          middleware $ JS.start print example
+```
+
+Next, include the following fragment in your HTML code,
+replacing *localhost* with your web address.
+
+```HTML
+    <script>
+        jsb = new WebSocket('ws://localhost:3000/');
+        jsb.onmessage = function(evt){ eval(evt.data);};
+    </script>
+```
+
+That's it!
