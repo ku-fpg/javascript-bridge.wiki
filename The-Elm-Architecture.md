@@ -47,8 +47,26 @@ What is this got to the with Elm Architecture. This is a recasting. To quote the
  * Update — a way to update your state
  * View — a way to view your state as HTML
 
-In EAR, the Model is the also a immutable value, and the 'View' also describes content, as well as returning messages, however, where possible the return message **is** the updated value.
+In EAR, the Model is the also a immutable value, and the 'View' also describes content, as well as returning messages, however, where possible the return message **is** the updated value. 
 
+We can recast the earlier example to use explicit messages
 
+```Haskell
+data Update = Up | Down
+
+update :: Update -> Counter -> Counter
+update Up   (Counter n) = Counter (n + 1)
+update Down (Counter n) = Counter (n - 1)
+
+instance Widget Counter Update where
+  widget (Counter n) = object
+        [ "down" := wait $ Down
+        , "text" := send (show n)
+        , "up"   := wait $ Up
+        ]
+
+instance Widget Counter Counter where
+  widget c = fmap (flip update c) $ widget c
+```
 
 
