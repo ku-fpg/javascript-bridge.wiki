@@ -1,2 +1,41 @@
 JavaScript bridge supports the Elm Architecture as a way of structuring updatable widgets that are rendered in the browser.
 
+The key overloading is 'Widget', that takes a 'model', a return a 'Remote' structure that is used to both
+render the 'Widget', and return the updated 'model' after any interaction.
+
+```Haskell
+class Widget model msg where
+  widget :: model -> Remote msg
+```
+
+Taking the classic counter example, we would write.
+
+```Haskell
+newtype Counter = Counter Int
+  deriving (Eq, Ord, Enum, Num, Show)
+
+instance Widget Counter Counter where
+  widget (Counter n) = object
+        [ ("down", wait $ Counter (n-1))
+        , ("text", send (show n))
+        , ("up"  , wait $ Counter (n+1))
+        ]
+
+main = do
+   ...
+     ... elmArchitecture $ Counter 0 
+````
+
+That is, a 'Counter' widget contains three 'Remote' widgets, 
+ * a "down" widget that returns the counter decremented, 
+ * a "text" widget that shows the value of the counter, and 
+ * an "up" widget, that returns the counter incremented.
+
+`object`, `wait` and `send` are all Elm Architecture primitives.
+
+```Haskell
+object :: [(Text, Remote msg)] -> Remote msg
+wait :: a -> Remote a
+send :: ToJSON a => a -> Remote msg
+```
+
