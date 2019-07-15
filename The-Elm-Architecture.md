@@ -39,3 +39,16 @@ wait :: a -> Remote a
 send :: ToJSON a => a -> Remote msg
 ```
 
+## The Elm Architecture Revisited
+
+What is this got to the with Elm Architecture. This is a recasting. To quote the Elm documentation, [t]he logic of every Elm program will break up into three cleanly separated parts:
+
+ * Model — the state of your application
+ * Update — a way to update your state
+ * View — a way to view your state as HTML
+
+In EAR, the Model is the also a immutable value, and the 'View' also describes content, as well as returning messages, however, where possible the return message **is** the updated value.
+
+
+
+
