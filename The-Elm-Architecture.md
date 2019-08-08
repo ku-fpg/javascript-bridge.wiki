@@ -47,6 +47,13 @@ What is this got to the with Elm Architecture. This is a recasting. To quote the
  * Update — a way to update your state
  * View — a way to view your state as HTML
 
+```Haskell
+data Model = ...
+update :: Msg -> Model -> Model
+view :: Model -> Html Msg
+```
+
+
 In EAR, the Model is the also a immutable value, and the 'View' also describes content, as well as returning messages, however, where possible the return message **is** the updated value. 
 
 We can recast the earlier example to use explicit messages
